@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ title }}</title>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'products:list' %}">Усі товари</a> |
+        <a href="{% url 'products:available' %}">Товари в наявності</a>
+    </nav>
+    <hr>
+
+    <h1>{{ title }}</h1>
+    <p>Кількість товарів на сторінці: {{ products|length }}</p>
+
+    {% for product in products %}
+        <div>
+            <h3>{{ forloop.counter }}. {{ product.name }}</h3>
+            <p>Ціна: {{ product.price }} грн</p>
+            <p>Категорія: {{ product.category }}</p>
+            <p>Опис: {{ product.description }}</p>
+            <p>Кількість: {{ product.quantity }}</p>
+            <p>
+                {% if product.quantity == 0 %}Немає в наявності
+                {% elif product.quantity <= 5 %}Закінчується
+                {% else %}В наявності
+                {% endif %}
+            </p>
+        </div>
+        <hr>
+    {% empty %}
+        <p>Товари відсутні.</p>
+    {% endfor %}
+</body>
+</html>
